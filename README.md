@@ -11,8 +11,41 @@ Gain more practical experience by using this repository that contains a Python W
 1. Enable your [GitHub Copilot service](https://github.com/github-copilot/signup)
 1. Open [this repository with Codespaces](https://codespaces.new/MicrosoftDocs/mslearn-copilot-codespaces-python)
 
+## Run in Codespaces
+
+The configured Codespace uses Python 3.10 and the existing virtual environment
+at `/home/vscode/venv`. The project dependencies are installed there when the
+container is built, and VS Code selects that environment as the Python
+interpreter.
+
+When you attach to the Codespace, Uvicorn starts automatically and serves the
+API on port 8000. Codespaces forwards that port privately and opens the
+application preview automatically. If the server is stopped, you can start it
+from the terminal with:
+
+```bash
+/home/vscode/venv/bin/uvicorn --host 0.0.0.0 main:app --reload
+```
+
+The city-list endpoint is `GET /countries/{country}`. For example,
+`GET /countries/Spain` returns:
+
+```json
+["Seville"]
+```
+
+You can open `/docs` in the preview to explore the API. To run the existing
+tests from the Codespace terminal, use:
+
+```bash
+/home/vscode/venv/bin/python -m pytest
+```
+
 ## 💪🏽 Exercise
-The current API is not exposing country/{country} which needs to be implemented to list cities. The route should allow only GET HTTP requests with a JSON response providing information from the historical high and low for that country, city, and given month.
+The exercise focuses on exposing `/countries/{country}` to list a country's
+cities. The route should allow only GET HTTP requests and return a JSON
+response. The monthly weather endpoint provides historical highs and lows for
+a country, city, and month.
 
 As with any implementation, this addition should include at least one test function to work with the pytest runner and test framework. 
 
